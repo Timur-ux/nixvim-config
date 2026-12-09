@@ -21,7 +21,20 @@
         keymap = {
           preset = "default";
           "<Tab>" = [
-            "snippet_forward"
+            (
+              lib.nixvim.mkRaw ''
+                function()
+                  local ls = require("luasnip")
+                  if ls.expandable() then
+                    vim.schedule(function ()
+                      ls.expand()
+                    end)
+                    return true
+                  end
+                  return false
+                end
+              ''
+            )
             "accept"
             "fallback"
           ];
