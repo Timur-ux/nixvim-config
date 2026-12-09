@@ -15,9 +15,16 @@
     plugins.blink-cmp = lib.optionalAttrs config.completion.blink-cmp.enable {
       enable = true;
       settings = {
+        snippets = {
+          preset = "luasnip";
+        };
         keymap = {
           preset = "default";
-          "<Tab>" = ["accept" "fallback"];
+          "<Tab>" = [
+            "snippet_forward"
+            "accept"
+            "fallback"
+          ];
           "<C-j>" = ["snippet_forward" "fallback"];
           "<C-k>" = ["snippet_backward" "fallback"];
           "<S-k>" = ["scroll_documentation_up" "fallback"];
@@ -66,7 +73,7 @@
               score_offset = 100;
             };
             snippets = {
-              min_keyword_length = 2;
+              min_keyword_length = 1;
               score_offset = 80;
             };
             path = {
