@@ -21,8 +21,9 @@ return {
 	s({ trig = "<<", dscr = "<tag>...</tag>", wordTrig = false }, {
 		t("<"),
 		i(1),
+		i(2),
 		t({ ">", "\t" }),
-		d(2, visual, {}, { user_args = { "" } }),
+		d(3, visual, {}, { user_args = { "" } }),
 		t({ "", "</" }),
 		rep(1),
 		t(">"),
@@ -32,6 +33,7 @@ return {
 	s({ trig = "<", dscr = "<tag />", wordTrig = false }, {
 		t("<"),
 		d(1, visual, {}, { user_args = { "" } }),
+        i(2),
 		t("/>"),
 		i(0),
 	}),
